@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mcp-dir/mcp-for-uber-drivers",
+  "title": "MCP for Uber drivers (unofficial, beta)",
+  "description": "Uber driver earnings in AI agents: per mile and per hour, tips, goals. Unofficial.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/mcp-dir/mcp-for-uber-drivers",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.mcp.ai/p_uber_driver"
+    }
+  ]
+}

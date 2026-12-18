@@ -1,0 +1,36 @@
+# Smithery configuration for MCP for Uber drivers
+# Schema: https://smithery.ai/docs/build/project-config
+# Remote HTTP MCP — server hosted at https://api.mcp.ai/p_uber_driver
+
+name: mcp-for-uber-drivers
+displayName: "MCP for Uber drivers"
+description: >
+  Pergunte ao Claude, ao ChatGPT, ao Cursor ou ao seu agente sobre os seus ganhos de motorista Uber: a semana por dia e por tipo, ganho por km e por hora, o detalhe de cada viagem, gorjetas, promoções e metas, e o total do mês para o carnê-leão. Você conecta a sua própria conta de motorista pelo computador (Chrome, Edge ou Brave com a extensão mcp.ai Connector); a mcp.ai nunca vê a sua senha. Só leitura: nada muda na sua conta e nenhum dinheiro é movimentado. Beta. Hospedado: uma URL, nada para instalar.
+
+version: 0.1.0
+license: MIT
+homepage: https://github.com/mcp-dir/mcp-for-uber-drivers
+repository: https://github.com/mcp-dir/mcp-for-uber-drivers
+
+tags:
+  - uber
+  - rideshare
+  - gig-economy
+  - driver-earnings
+  - personal-finance
+  - analytics
+  - read-only
+
+# Remote HTTP MCP — sem startCommand local (servidor já hospedado)
+startCommand:
+  type: http
+  url: https://api.mcp.ai/p_uber_driver
+
+auth:
+  type: oauth2
+  resourceMetadataUrl: https://api.mcp.ai/p_uber_driver/.well-known/oauth-protected-resource
+  fallback:
+    type: agent-auth
+    description: >
+      Para clientes sem OAuth 2.1. O agente expõe uma tool authenticate(token).
+      Usuário gera o JWT em https://app.mcp.ai/agent-auth e cola no chat.
